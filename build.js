@@ -28,8 +28,17 @@ export function bodyHtml(body, up = '../', src = f => up + 'img/posts/' + f) {
   return body.trim().split(/\n\s*\n/).filter(Boolean).map(b => {
     const pic = b.match(/^!\[([^\]]*)\]\(([\w.-]+)\)$/);
     if (pic) return `<figure><img src="${esc(src(pic[2]))}" alt="${esc(pic[1])}" loading="lazy">${pic[1] ? `<figcaption>${esc(pic[1])}</figcaption>` : ''}</figure>`;
+    if (b.startsWith('## ')) return `<h2>${inline(b.slice(3))}</h2>`;
     if (b.startsWith('! ')) return `<p class="big">${inline(b.slice(2))}</p>`;
     return `<p>${inline(b).replace(/\n/g, '<br>')}</p>`;
+  }).join('\n');
+}
+// About: every "## heading" starts a section, with its photo on one side and the words on the other.
+export function aboutHtml(body, up, src) {
+  return body.trim().split(/\n(?=## )/).map(part => {
+    const pic = part.match(/^!\[[^\]]*\]\([\w.-]+\)$/m), words = pic ? part.replace(pic[0], '') : part;
+    const img = pic ? bodyHtml(pic[0], up, src).replace(/<figcaption>.*?<\/figcaption>/, '') : '';
+    return `<section class="part">${img}<div>${bodyHtml(words, up, src)}</div></section>`;
   }).join('\n');
 }
 const M = 'January February March April May June July August September October November December'.split(' ');
@@ -37,10 +46,12 @@ export const niceDate = d => { const [y, m, day] = d.split('-'); return `${+day}
 const mins = p => { const n = Math.max(1, Math.round(p.body.split(/\s+/).length / 220)); return `${n} minute read`; };
 
 // Returns { 'path/file.html': '<!DOCTYPE html>…' } for every page.
-export function buildSite(posts) {
-  posts = [...posts].sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
+export function buildSite(all) {
+  const about = all.find(p => p.slug === '_about');         // the About page is kept like a post
+  let posts = all.filter(p => p !== about);
+  posts.sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
   const out = {};
-  const page = (path, title, desc, cur, body, line) => {
+  const page = (path, title, desc, cur, body) => {
     const up = path ? '../' : './';
     const nav = [...(posts.length ? [['thoughts', 'Thoughts']] : []), ['about', 'About']]
       .map(([k, t]) => `<a href="${up}${k}/"${k === cur ? ' aria-current="page"' : ''}>${t}</a>`).join('');
@@ -51,23 +62,22 @@ export function buildSite(posts) {
 <link rel="icon" href="${up}img/thomas-small.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&display=swap">
 <link rel="stylesheet" href="${up}style.css"></head><body>
-<header${cur === 'about' ? ' class="dark"' : ''}><div class="w"><a class="mark" href="${up}">thomas lrw</a><nav aria-label="Main">${nav}</nav></div></header>
+<header><div class="w"><a class="mark" href="${up}">thomas lrw</a><nav aria-label="Main">${nav}</nav></div></header>
 <main>${body(up)}</main>
-<footer class="up"><canvas class="flow" data-s="12.7" data-m="hero"></canvas><div class="w"><p class="say">${line}</p>
-<a class="join" href="${LINKS.Substack}">Get them by email</a><p class="msg">It’s free, on Substack.</p>
+<footer class="up"><canvas class="flow" data-s="12.7" data-m="hero"></canvas><div class="w"><p class="say">Come along from the start</p>
+<a class="join" href="${LINKS.Substack}">Keep me posted</a><p class="msg">Now and then I’ll send you what I’m noticing, questioning and learning along the way.</p>
 <div class="foot"><a class="mark" href="${up}">thomas lrw</a>${Object.entries(LINKS).map(([t, u]) => `<a href="${u}">${t}</a>`).join('')}</div></div></footer>
 <script src="${up}main.js"></script></body></html>
 `;
   };
-  const each = posts.length ? 'Want the next thought when I write it?' : 'Want my first piece of writing when it’s ready?';
   const L = posts[0];
   page('', 'Thomas LRW', 'Learning to notice things again.', '', up => `<section class="hero"><canvas class="flow" data-s="7.4" data-m="hero"></canvas><div class="w"><h1>Learning to notice things again</h1><p>I got so caught up in who I thought I was supposed to be that I stopped noticing my own life. Now I’m finding my way back to that curious, present self.</p></div></section>
 ${L ? `<section class="latest"><div class="w"><a href="${up}thoughts/${L.slug}/"><canvas data-c="${L.seed + 5}" data-r="1.25"></canvas><div><small>Latest thought</small><h2>${esc(L.title)}</h2><p class="say">${esc(L.intro)}</p><span class="more">Read it</span></div></a></div></section>` : ''}
-<section class="idea"><div class="w"><img src="${up}img/thomas.jpg" alt="Thomas at a café table, looking down at his breakfast"><div><p class="say">The best moments of my life have one thing in common. I was actually there for them.</p><p>I’m practising that again, and writing down what I find along the way.</p><a class="more" href="${up}about/">A bit more about me</a></div></div></section>`, each);
-  page('thoughts', 'Thoughts', 'Short pieces about noticing, slowing down and starting again.', 'thoughts', up => `<section class="list"><div class="w"><h1>Thoughts</h1>${posts.length ? '' : '<p class="say" style="font-size:26px;margin-top:28px">The first one’s on its way.</p>'}<ul>${posts.map(p => `<li><a href="${up}thoughts/${p.slug}/"><div><h2>${esc(p.title)}</h2><small>${niceDate(p.date)}, ${mins(p)}</small></div><p class="say">${esc(p.intro)}</p></a></li>`).join('')}</ul></div></section>`, each);
-  page('about', 'About', 'Who Thomas is and why he’s writing this down.', 'about', up => `<section class="about"><div class="w"><div><h1>Hi, I’m Thomas</h1><div class="tx"><p>I’m 22 and I live in England. So far I’ve detailed cars, worked for Ocado, worked on boats and built a few things on the internet.</p><p>I liked most of it. But I noticed I was always looking at the next thing, and hardly ever at the one in front of me.</p><p>So I’m slowing down, asking more questions, and writing down my thoughts here.</p><p>I’m not teaching anything. I’m just a bit further into this than I was yesterday, and you’re welcome to come along.</p></div></div><img src="${up}img/thomas.jpg" alt="Thomas at a café table, looking down at his breakfast"></div></section>`, each);
+<section class="idea"><div class="w"><img src="${up}img/thomas.jpg" alt="Thomas at a café table, looking down at his breakfast"><div><p class="say">The best moments of my life have one thing in common. I was actually there for them.</p><p>I’m practising that again, and writing down what I find along the way.</p><a class="more" href="${up}about/">A bit more about me</a></div></div></section>`);
+  page('thoughts', 'Thoughts', 'Short pieces about noticing, slowing down and starting again.', 'thoughts', up => `<section class="list"><div class="w"><h1>Thoughts</h1>${posts.length ? '' : '<p class="say" style="font-size:26px;margin-top:28px">The first one’s on its way.</p>'}<ul>${posts.map(p => `<li><a href="${up}thoughts/${p.slug}/"><div><h2>${esc(p.title)}</h2><small>${niceDate(p.date)}, ${mins(p)}</small></div><p class="say">${esc(p.intro)}</p></a></li>`).join('')}</ul></div></section>`);
+  page('about', about ? about.title : 'About', 'Who Thomas is and how this started.', 'about', up => `<article class="about"><div class="w"><h1>${esc(about ? about.title : 'Hi, I’m Thomas')}</h1>${about && about.intro ? `<p class="say lead">${esc(about.intro)}</p>` : ''}${about ? aboutHtml(about.body, up) : ''}</div></article>`);
   for (const p of posts) {
-    page('thoughts/' + p.slug, p.title, p.intro, 'thoughts', up => `<article class="post"><div class="top"><canvas class="flow" data-s="${p.seed + 14}" data-m="side"></canvas><div class="w"><h1>${esc(p.title)}</h1><small>${niceDate(p.date)}, ${mins(p)}</small></div></div><div class="body">${bodyHtml(p.body, up)}</div></article>`, each);
+    page('thoughts/' + p.slug, p.title, p.intro, 'thoughts', up => `<article class="post"><div class="top"><canvas class="flow" data-s="${p.seed + 14}" data-m="side"></canvas><div class="w"><h1>${esc(p.title)}</h1><small>${niceDate(p.date)}, ${mins(p)}</small></div></div><div class="body">${bodyHtml(p.body, up)}</div></article>`);
     const k = `thoughts/${p.slug}/index.html`;             // one folder deeper than the rest
     out[k] = out[k].replaceAll('"../', '"../../');
   }
