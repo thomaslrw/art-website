@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Write | Thomas LRW</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<link rel="icon" href="../img/thomas-small.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&display=swap">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="write.css"></head><body>
+<div id="bar"><a class="mark" href="../">thomas lrw</a><button id="b-list">Posts</button><button id="b-new">New</button><button id="b-see" aria-pressed="false">Preview</button><button id="b-go" class="go">Publish</button></div>
+<section id="login" hidden><h1>Your writing page</h1><p>Paste your GitHub key once and this browser remembers it. It never leaves your device, except to talk to GitHub.</p>
+<form><label for="key">GitHub key</label><input id="key" type="password" autocomplete="off" required><button class="go">Open</button></form><p id="login-msg" role="status"></p></section>
+<section id="edit" hidden><textarea id="title" rows="1" placeholder="Title" aria-label="Title"></textarea>
+<textarea id="intro" rows="1" placeholder="One line that makes someone want to read it" aria-label="One line summary"></textarea>
+<div id="tools"><button id="t-big">Big line</button><button id="t-it"><em>Italic</em></button><button id="t-link">Link</button><button id="t-pic">Photo</button><input id="file" type="file" accept="image/*" hidden><label>Date <input id="date" type="date"></label></div>
+<textarea id="body" placeholder="Start writing. Leave an empty line between paragraphs." aria-label="Post"></textarea>
+<div id="under"><span id="saved" role="status"></span><button id="b-copy">Copy for Substack</button><button id="b-del">Delete post</button></div></section>
+<section id="see" class="post" hidden><div class="body"></div></section>
+<section id="list" hidden><h1>Posts</h1><ul></ul><button id="b-out">Forget my key on this device</button></section>
+<div id="say" role="status"></div>
+<script type="module" src="write.js"></script></body></html>
