@@ -5,17 +5,16 @@ const FS=`precision highp float;uniform vec2 r,m;uniform float t,s,k;
 vec3 ramp(float v){vec3 c=vec3(.063,.075,.102);
 c=mix(c,vec3(.052,.215,.222),smoothstep(.10,.36,v));c=mix(c,vec3(.62,.52,.36),smoothstep(.36,.52,v));c=mix(c,vec3(1.,.56,.25),smoothstep(.48,.62,v));
 c=mix(c,vec3(1.,.27,.09),smoothstep(.66,.78,v));c=mix(c,vec3(.76,.05,.10),smoothstep(.78,.87,v));c=mix(c,vec3(.10,.03,.07),smoothstep(.86,.97,v));return c;}
-void main(){vec2 u=gl_FragCoord.xy/r;float a=r.x/r.y;vec2 p=(u-.5)*vec2(a,1.)*(a<1.?1.9:1.5);p+=(m-.5)*.16;p=mat2(.82,-.57,.57,.82)*p;p.x*=.62;
-for(int i=1;i<5;i++){float f=float(i);p.x+=.62/f*sin(f*1.55*p.y+t*.21+s);p.y+=.55/f*cos(f*1.35*p.x+t*.16+s*1.7);}
+void main(){vec2 u=gl_FragCoord.xy/r;float a=r.x/r.y;float T=(k>3.5&&a<1.)?t*.78:t;   // tall screens: the desktop picture, framed on its bright side
+vec2 p=(u-.5)*vec2(a,1.)*(a<1.?1.9:1.5);if(k>3.5&&a<1.)p=(vec2(0.460,0.100)+vec2(u.x-.5,(u.y-.56)/a)*0.550)*1.5;p+=(m-.5)*.16;p=mat2(.82,-.57,.57,.82)*p;p.x*=.62;
+for(int i=1;i<5;i++){float f=float(i);p.x+=.62/f*sin(f*1.55*p.y+T*.21+s);p.y+=.55/f*cos(f*1.35*p.x+T*.16+s*1.7);}
 float v=.5+.5*sin(2.1*p.x+1.5*p.y+s);v=pow(v,1.7);
 float q=1.;if(k>.5&&k<1.5)q=mix(.20,1.,smoothstep(.30,.82,a<1.?1.-u.y*.95:u.x+.10*sin(u.y*5.+s)));
 if(k>1.5&&k<2.5)q=mix(.16,1.,smoothstep(.34,.78,a<1.?1.-u.y:u.x+.08*sin(u.y*4.+s)));
 if(k>2.5&&k<3.5)q=mix(.14,1.,smoothstep(.52,.92,a<1.?1.22-u.y*1.5:u.x));
-if(k>3.5)q=mix(.18,1.,smoothstep(.42,.90,u.x+.08*sin(u.y*4.+s)));
-if(k>3.5&&a<1.){float kk=clamp(1.-(a-.47)*3.4,.62,1.);vec2 z=vec2(1.-(1.-u.x)/kk,(u.y-.54)/a/kk-.98);   // phones: one glowing eye, between the quote and the headline
-float w=.045*sin(3.1*z.x+t*.35)+.035*sin(4.3*z.y-t*.27+1.);
-float d=.47-length(z-vec2(1.06+.03*sin(t*.2),-.98)-(m-.5)*.06)+w*.7;
-q=1.;v=smoothstep(-.34,.13,d)*(1.-.24*smoothstep(.17,.42,d));}
+if(k>3.5&&a<1.){float h=smoothstep(.46,.555,a)*(1.-smoothstep(.62,.68,a));   // h: shorter phones, where the words need more room
+q=mix(.16,1.,smoothstep(-.10+.22*h,.62+.20*h,u.x+.10*sin(u.y*5.+s)));q*=mix(.08,1.,smoothstep(.24+.13*h,.56+.09*h,u.y+(.10-.04*h)*u.x))*mix(.12,1.,1.-smoothstep(.70-.09*h,1.-.15*h,u.y-(.16-.06*h)*u.x));}else if(k>3.5)q=mix(.18,1.,smoothstep(.42,.90,u.x+.08*sin(u.y*4.+s)));
+
 vec3 c=ramp(v*q);float n=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);gl_FragColor=vec4(c+(n-.5)/200.,1.);}`;
 const gc=document.createElement('canvas'),gl=gc.getContext('webgl',{preserveDrawingBuffer:true,antialias:false});let U=null;
 if(gl){const pr=gl.createProgram();for(const[ty,src]of[[gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'],[gl.FRAGMENT_SHADER,FS]]){const o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);gl.attachShader(pr,o)}

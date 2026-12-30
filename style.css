@@ -29,7 +29,7 @@ header nav{display:flex;gap:26px}header nav a{text-decoration:none;min-height:44
 @media(max-width:960px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
 /* the visitor's own thought, at the top of the home page */
 .quote{margin:0 0 auto;padding-bottom:56px;max-width:min(25em,100%);font:300 italic clamp(23px,2.15vw,33px)/1.32 Newsreader,Georgia,serif;letter-spacing:-.01em}.quote blockquote{margin:0;text-wrap:pretty}.quote figcaption{font-weight:600;margin-top:12px}
-@media(max-width:760px){.quote{font-size:22px;line-height:1.36;padding-bottom:clamp(110px,22vh,210px)}}
+@media(max-width:760px){.quote{max-width:81%;font-size:21px;line-height:1.36;padding-bottom:clamp(110px,22vh,210px)}}
 /* writing: everything you read sits on the stone colour */
 .page,.latest{background:var(--stone);color:var(--ink)}.page{color-scheme:light;--soft:#55544f}.latest{--soft:#55544f}
 .page a:not(.up a):hover,.latest a:hover .more{color:#a52a08}
