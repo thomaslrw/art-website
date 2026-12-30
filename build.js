@@ -7,7 +7,10 @@ export const LINKS = {
   Substack: 'https://substack.com/@thomaslrw',
 };
 export const EMAIL = 'hello@thomaslrw.com';
-const V = '2026-12-30e';   // change this whenever style.css or main.js changes, so browsers fetch the new one
+// The password screen. '' opens the site to everyone. To change it, put in the SHA-256 of thomaslrw:PASSWORD.
+// It keeps casual visitors out, nothing more: this repo and the page source can still be read.
+const LOCK = 'a117ed31c15e24d2f60f36fea4c7e8792967355d83504b74bdc5c181529dd79b';
+const V = '2026-12-30f';   // change this whenever style.css or main.js changes, so browsers fetch the new one
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const inline = s => esc(s)
   .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2">$1</a>')
@@ -47,6 +50,10 @@ const M = 'January February March April May June July August September October N
 export const niceDate = d => { const [y, m, day] = d.split('-'); return `${+day} ${M[m - 1]} ${y}`; };
 const mins = p => { const n = Math.max(1, Math.round(p.body.split(/\s+/).length / 220)); return `${n} minute read`; };
 
+const gateHead = `<style>html:not(.open) body>:not(.gate),html.open .gate{display:none}</style><script>try{if(localStorage.getItem('art-open')==='${LOCK}')document.documentElement.classList.add('open')}catch(e){}</script>`;
+const gate = `<section class="gate"><form><p class="mark">thomas lrw</p><label for="pass">Enter the password</label><div><input id="pass" type="password" inputmode="numeric" autocomplete="off" required><button>Enter</button></div><p class="no" role="status"></p></form></section>
+<script>document.querySelector('.gate form').onsubmit=async e=>{e.preventDefault();const i=document.getElementById('pass'),b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('thomaslrw:'+i.value.trim())),h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');if(h==='${LOCK}'){try{localStorage.setItem('art-open',h)}catch(e){}document.documentElement.classList.add('open');scrollTo(0,0)}else{i.value='';i.focus();document.querySelector('.gate .no').textContent='That’s not it. Try again.'}}</script>`;
+
 // Returns { 'path/file.html': '<!DOCTYPE html>…' } for every page.
 export function buildSite(all) {
   const about = all.find(p => p.slug === '_about');         // the About page is kept like a post
@@ -60,10 +67,10 @@ export function buildSite(all) {
     out[(path ? path + '/' : '') + 'index.html'] = `<!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>thomaslrw</title>
-<meta name="description" content="${esc(desc)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
+${LOCK ? '<meta name="robots" content="noindex">' : `<meta name="description" content="${esc(desc)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">`}
 <link rel="icon" type="image/png" href="${up}img/icon.png"><link rel="apple-touch-icon" href="${up}img/icon-phone.png"><meta name="theme-color" content="${path ? '#d6d3cb' : '#10131a'}">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,600&display=swap">
-<link rel="stylesheet" href="${up}style.css?v=${V}"></head><body${path ? ' class="page"' : ''}>
+<link rel="stylesheet" href="${up}style.css?v=${V}">${LOCK ? gateHead : ''}</head><body${path ? ' class="page"' : ''}>${LOCK ? gate : ''}
 <header><div class="w"><a class="mark" href="${up}">thomas lrw</a><nav aria-label="Main">${nav}</nav></div></header>
 <main>${body(up)}</main>
 <footer class="up"><canvas class="flow" data-s="12.7" data-m="hero"></canvas><div class="w"><p class="say">Come along from the start</p>
