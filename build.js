@@ -6,6 +6,7 @@ export const LINKS = {
   TikTok: 'https://www.tiktok.com/@thomaslrw',
   Substack: 'https://substack.com/@thomaslrw',
 };
+export const EMAIL = 'hello@thomaslrw.com';
 const V = '2026-12-30e';   // change this whenever style.css or main.js changes, so browsers fetch the new one
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const inline = s => esc(s)
@@ -67,7 +68,7 @@ export function buildSite(all) {
 <main>${body(up)}</main>
 <footer class="up"><canvas class="flow" data-s="12.7" data-m="hero"></canvas><div class="w"><p class="say">Come along from the start</p>
 <a class="join" href="${LINKS.Substack}">Keep me posted</a><p class="msg">Now and then I’ll send you what I’m noticing, questioning and learning along the way.</p>
-<div class="foot"><a class="mark" href="${up}">thomas lrw</a>${Object.entries(LINKS).map(([t, u]) => `<a href="${u}">${t}</a>`).join('')}</div></div></footer>
+<div class="foot"><a class="mark" href="${up}">thomas lrw</a>${Object.entries(LINKS).map(([t, u]) => `<a href="${u}">${t}</a>`).join('')}<a href="mailto:${EMAIL}">${EMAIL}</a></div></div></footer>
 <script src="${up}main.js?v=${V}"></script></body></html>
 `;
   };
