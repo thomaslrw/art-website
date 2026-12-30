@@ -11,11 +11,11 @@ float v=.5+.5*sin(2.1*p.x+1.5*p.y+s);v=pow(v,1.7);
 float q=1.;if(k>.5&&k<1.5)q=mix(.20,1.,smoothstep(.30,.82,a<1.?1.-u.y*.95:u.x+.10*sin(u.y*5.+s)));
 if(k>1.5&&k<2.5)q=mix(.16,1.,smoothstep(.34,.78,a<1.?1.-u.y:u.x+.08*sin(u.y*4.+s)));
 if(k>2.5&&k<3.5)q=mix(.14,1.,smoothstep(.52,.92,a<1.?1.22-u.y*1.5:u.x));
-if(k>3.5)q=mix(.20,1.,smoothstep(.30,.82,u.x+.10*sin(u.y*5.+s)));
-if(k>3.5&&a<1.){vec2 z=vec2(u.x,(u.y-1.)/a);   // phones: one big glowing arc in the top half
+if(k>3.5)q=mix(.18,1.,smoothstep(.42,.90,u.x+.08*sin(u.y*4.+s)));
+if(k>3.5&&a<1.){float kk=clamp(1.-(a-.47)*3.4,.62,1.);vec2 z=vec2(1.-(1.-u.x)/kk,(u.y-.54)/a/kk-.98);   // phones: one glowing eye, between the quote and the headline
 float w=.045*sin(3.1*z.x+t*.35)+.035*sin(4.3*z.y-t*.27+1.);
-float d=.98-length(z-vec2(1.12+.03*sin(t*.2),.06)-(m-.5)*.06)+w;
-q=1.;v=smoothstep(-.42,.16,d)*(1.-.19*smoothstep(.24,.75,d));}
+float d=.47-length(z-vec2(1.06+.03*sin(t*.2),-.98)-(m-.5)*.06)+w*.7;
+q=1.;v=smoothstep(-.34,.13,d)*(1.-.24*smoothstep(.17,.42,d));}
 vec3 c=ramp(v*q);float n=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);gl_FragColor=vec4(c+(n-.5)/200.,1.);}`;
 const gc=document.createElement('canvas'),gl=gc.getContext('webgl',{preserveDrawingBuffer:true,antialias:false});let U=null;
 if(gl){const pr=gl.createProgram();for(const[ty,src]of[[gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'],[gl.FRAGMENT_SHADER,FS]]){const o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);gl.attachShader(pr,o)}

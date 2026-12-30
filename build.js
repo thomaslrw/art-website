@@ -6,7 +6,7 @@ export const LINKS = {
   TikTok: 'https://www.tiktok.com/@thomaslrw',
   Substack: 'https://substack.com/@thomaslrw',
 };
-const V = '2026-12-30b';   // change this whenever style.css or main.js changes, so browsers fetch the new one
+const V = '2026-12-30c';   // change this whenever style.css or main.js changes, so browsers fetch the new one
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const inline = s => esc(s)
   .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2">$1</a>')
@@ -61,7 +61,7 @@ export function buildSite(all) {
 <title>${esc(title)}${path ? ' | Thomas LRW' : ''}</title>
 <meta name="description" content="${esc(desc)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
 <link rel="icon" type="image/png" href="${up}img/icon.png"><link rel="apple-touch-icon" href="${up}img/icon-phone.png"><meta name="theme-color" content="${path ? '#d6d3cb' : '#10131a'}">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,600&display=swap">
 <link rel="stylesheet" href="${up}style.css?v=${V}"></head><body${path ? ' class="page"' : ''}>
 <header><div class="w"><a class="mark" href="${up}">thomas lrw</a><nav aria-label="Main">${nav}</nav></div></header>
 <main>${body(up)}</main>
@@ -72,7 +72,7 @@ export function buildSite(all) {
 `;
   };
   const L = posts[0];
-  page('', 'Thomas LRW', 'Learning to notice things again.', '', up => `<section class="hero"><canvas class="flow" data-s="7.4" data-m="home"></canvas><div class="w"><h1>Learning to notice things again</h1><p>I got so caught up in who I thought I was supposed to be that I stopped noticing my own life. Now I’m finding my way back to that curious, present self.</p></div></section>
+  page('', 'Thomas LRW', 'Life is far stranger and more wonderful than we give it credit for.', '', up => `<section class="hero"><canvas class="flow" data-s="7.4" data-m="home"></canvas><div class="w"><figure class="quote"><blockquote>“Life is far stranger and more wonderful than I’ve given it credit for. It’s time I went and explored it.”</blockquote><figcaption>– You</figcaption></figure><h1>Look a little closer</h1><p>I’m Thomas. I’m diving back into my curiosity and creativity, and learning to experience everything life has to offer again.</p></div></section>
 ${L ? `<section class="latest"><div class="w"><a href="${up}posts/${L.slug}/"><canvas data-c="${L.seed + 5}" data-r="1.25"></canvas><div><small>Latest post</small><h2>${esc(L.title)}</h2><p class="say">${esc(L.intro)}</p><span class="more">Read it</span></div></a></div></section>` : ''}
 <section class="idea"><div class="w"><img src="${up}img/thomas-cafe.jpg" alt="Thomas at a café table, looking down at his breakfast"><div><p class="say">The best moments of my life have one thing in common. I was actually there for them.</p><p>I’m practising that again, and writing down what I find along the way.</p><a class="more" href="${up}about/">A bit more about me</a></div></div></section>`);
   const photo = p => (p.body.match(/!\[[^\]]*\]\(([\w.-]+)\)/) || [])[1];      // a card shows the first photo in the post
