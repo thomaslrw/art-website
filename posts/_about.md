@@ -62,3 +62,7 @@ When your mind is living in the future, it’s so hard to enjoy the process. But
 ## where curiosity takes me
 
 ![Thomas in a mirror, smiling down at the curly brown dog under his arm](dog.jpg)
+
+I don’t know, and that’s the beauty of it.
+
+! Playing around and enjoying the process!
