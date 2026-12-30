@@ -59,7 +59,7 @@ export function buildSite(all) {
       .map(([k, t]) => `<a href="${up}${k}/"${k === cur ? ' aria-current="page"' : ''}>${t}</a>`).join('');
     out[(path ? path + '/' : '') + 'index.html'] = `<!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)}${path ? ' | Thomas LRW' : ''}</title>
+<title>thomaslrw</title>
 <meta name="description" content="${esc(desc)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
 <link rel="icon" type="image/png" href="${up}img/icon.png"><link rel="apple-touch-icon" href="${up}img/icon-phone.png"><meta name="theme-color" content="${path ? '#d6d3cb' : '#10131a'}">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,600&display=swap">
