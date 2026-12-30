@@ -6,7 +6,7 @@ export const LINKS = {
   TikTok: 'https://www.tiktok.com/@thomaslrw',
   Substack: 'https://substack.com/@thomaslrw',
 };
-const V = '2026-12-30c';   // change this whenever style.css or main.js changes, so browsers fetch the new one
+const V = '2026-12-30d';   // change this whenever style.css or main.js changes, so browsers fetch the new one
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const inline = s => esc(s)
   .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2">$1</a>')
