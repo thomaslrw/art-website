@@ -10,7 +10,7 @@ export const EMAIL = 'hello@thomaslrw.com';
 // The password screen. '' opens the site to everyone. To change it, put in the SHA-256 of thomaslrw:PASSWORD.
 // It keeps casual visitors out, nothing more: this repo and the page source can still be read.
 const LOCK = 'a117ed31c15e24d2f60f36fea4c7e8792967355d83504b74bdc5c181529dd79b';
-const V = '2026-12-30f';   // change this whenever style.css or main.js changes, so browsers fetch the new one
+const V = '2026-12-30g';   // change this whenever style.css or main.js changes, so browsers fetch the new one
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const inline = s => esc(s)
   .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2">$1</a>')
@@ -64,6 +64,7 @@ export function buildSite(all) {
     const up = path ? '../' : './';
     const nav = [['posts', 'Posts'], ['about', 'About']]
       .map(([k, t]) => `<a href="${up}${k}/"${k === cur ? ' aria-current="page"' : ''}>${t}</a>`).join('');
+    const foot = `<div class="foot">${path ? `<a class="mark" href="${up}">thomas lrw</a>` : ''}${Object.entries(LINKS).map(([t, u]) => `<a href="${u}">${t}</a>`).join('')}<a href="mailto:${EMAIL}">${EMAIL}</a></div>`;
     out[(path ? path + '/' : '') + 'index.html'] = `<!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>thomaslrw</title>
@@ -72,17 +73,22 @@ ${LOCK ? '<meta name="robots" content="noindex">' : `<meta name="description" co
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,600&display=swap">
 <link rel="stylesheet" href="${up}style.css?v=${V}">${LOCK ? gateHead : ''}</head><body${path ? ' class="page"' : ''}>${LOCK ? gate : ''}
 <header><div class="w"><a class="mark" href="${up}">thomas lrw</a><nav aria-label="Main">${nav}</nav></div></header>
-<main>${body(up)}</main>
-<footer class="up"><canvas class="flow" data-s="12.7" data-m="hero"></canvas><div class="w"><p class="say">Come along from the start</p>
+<main>${body(up, foot)}</main>
+${path ? `<footer class="up"><canvas class="flow" data-s="12.7" data-m="hero"></canvas><div class="w"><p class="say">Come along from the start</p>
 <a class="join" href="${LINKS.Substack}">Keep me posted</a><p class="msg">Now and then I’ll send you what I’m noticing, questioning and learning along the way.</p>
-<div class="foot"><a class="mark" href="${up}">thomas lrw</a>${Object.entries(LINKS).map(([t, u]) => `<a href="${u}">${t}</a>`).join('')}<a href="mailto:${EMAIL}">${EMAIL}</a></div></div></footer>
+${foot}</div></footer>` : ''}
 <script src="${up}main.js?v=${V}"></script></body></html>
 `;
   };
   const L = posts[0];
-  page('', 'Thomas LRW', 'Life is far stranger and more wonderful than we give it credit for.', '', up => `<section class="hero"><canvas class="flow" data-s="7.4" data-m="home"></canvas><div class="w"><figure class="quote"><blockquote>“Life is far stranger and more wonderful than I’ve given it credit for. It’s time I went and explored it.”</blockquote><figcaption>– You</figcaption></figure><h1>Look a little closer</h1><p>I’m Thomas. I’m diving back into my curiosity and creativity, and learning to experience everything life has to offer again.</p></div></section>
-${L ? `<section class="latest"><div class="w"><a href="${up}posts/${L.slug}/"><canvas data-c="${L.seed + 5}" data-r="1.25"></canvas><div><small>Latest post</small><h2>${esc(L.title)}</h2><p class="say">${esc(L.intro)}</p><span class="more">Read it</span></div></a></div></section>` : ''}
-<section class="idea"><div class="w"><img src="${up}img/thomas-cafe.jpg" alt="Thomas at a café table, looking down at his breakfast"><div><p class="say">The best moments of my life have one thing in common. My mind was present, enjoying every detail to its full potential.</p><p>It’s time to practise that again.</p><a class="more" href="${up}about/">A bit more about me</a></div></div></section>`);
+  // Home is one screen: dark at the top, fading into stone, with one moving picture behind all of it (see .one in style.css).
+  page('', 'Thomas LRW', 'Life is far stranger and more wonderful than we give it credit for.', '', (up, foot) => `<section class="one"><canvas class="flow" data-s="7.4" data-m="one"></canvas><div class="w">
+<figure class="quote"><blockquote>“Life is far stranger and more wonderful than I’ve given it credit for. It’s time I went and explored it.”</blockquote><figcaption>– You</figcaption></figure>
+<div class="lead"><h1>Look a little closer</h1><p>I’m Thomas. I’m diving back into my curiosity and creativity, and learning to experience everything life has to offer again.</p>
+<div class="sign"><a class="join" href="${LINKS.Substack}">Keep me posted</a><p>Now and then I’ll send you what I’m noticing and learning.</p></div></div>
+<div class="me"><a class="pic" href="${up}about/" tabindex="-1" aria-hidden="true"><img src="${up}img/thomas-cafe.jpg" alt=""></a><div><p class="say">The best moments of my life have one thing in common. My mind was present, enjoying every detail to its full potential.</p>
+<p class="go"><a href="${up}about/">A bit more about me</a>${L ? `<a href="${up}posts/${L.slug}/">Latest: ${esc(L.title)}</a>` : ''}</p></div></div>
+${foot}</div></section>`);
   const photo = p => (p.body.match(/!\[[^\]]*\]\(([\w.-]+)\)/) || [])[1];      // a card shows the first photo in the post
   const card = (up, href, p, sub) => `<a class="card" href="${up}${href}/">${photo(p) ? `<img src="${up}img/posts/${photo(p)}" alt="" loading="lazy">` : `<canvas data-c="${p.seed + 5}"></canvas>`}<div><h2>${esc(p.title)}</h2><p>${esc(sub)}</p></div></a>`;
   const cards = up => [...posts.map(p => card(up, 'posts/' + p.slug, p, p.intro)), ...(about ? [card(up, 'about', about, about.intro || 'Getting caught up, losing presence, and finding my way back.')] : [])];
