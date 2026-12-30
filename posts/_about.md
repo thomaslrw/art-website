@@ -45,6 +45,20 @@ How can we morph back into our open and creative selves when more than half of u
 
 ![Thomas mid-race in Amsterdam, grinning and high-fiving the crowd](marathon.jpg)
 
+This comes down to two factors: exploring outside your comfort zone, and people.
+
+Amsterdam Marathon, 2025. When you’re running 42.2km, you have to just focus on taking it one step at a time. Getting yourself to the next kilometre marker. Your breathing. Your pace. If I’d focused on sprinting to the finish line, I wouldn’t have made it past 5km.
+
+Why don’t we take this approach in day-to-day life?
+
+You’re always present when you’re doing something like this, and that’s why, even though it was extremely hard, I look back on that day with fond memories.
+
+What keeps you going? The process, and the people along the way. The other runners, the atmosphere from the spectators, and loved ones waiting at the finish line.
+
+When your mind is living in the future, it’s so hard to enjoy the process. But in life, does the process ever really end?
+
+! So we need to start embracing it!
+
 ## where curiosity takes me
 
 ![Thomas in a mirror, smiling down at the curly brown dog under his arm](dog.jpg)
