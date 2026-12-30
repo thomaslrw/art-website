@@ -6,6 +6,7 @@ export const LINKS = {
   TikTok: 'https://www.tiktok.com/@thomaslrw',
   Substack: 'https://substack.com/@thomaslrw',
 };
+const V = '2026-12-30b';   // change this whenever style.css or main.js changes, so browsers fetch the new one
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const inline = s => esc(s)
   .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2">$1</a>')
@@ -53,7 +54,7 @@ export function buildSite(all) {
   const out = {};
   const page = (path, title, desc, cur, body) => {
     const up = path ? '../' : './';
-    const nav = [...(posts.length ? [['thoughts', 'Thoughts']] : []), ['about', 'About']]
+    const nav = [['posts', 'Posts'], ['about', 'About']]
       .map(([k, t]) => `<a href="${up}${k}/"${k === cur ? ' aria-current="page"' : ''}>${t}</a>`).join('');
     out[(path ? path + '/' : '') + 'index.html'] = `<!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -61,24 +62,27 @@ export function buildSite(all) {
 <meta name="description" content="${esc(desc)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
 <link rel="icon" type="image/png" href="${up}img/icon.png"><link rel="apple-touch-icon" href="${up}img/icon-phone.png"><meta name="theme-color" content="${path ? '#d6d3cb' : '#10131a'}">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&display=swap">
-<link rel="stylesheet" href="${up}style.css"></head><body${path ? ' class="page"' : ''}>
+<link rel="stylesheet" href="${up}style.css?v=${V}"></head><body${path ? ' class="page"' : ''}>
 <header><div class="w"><a class="mark" href="${up}">thomas lrw</a><nav aria-label="Main">${nav}</nav></div></header>
 <main>${body(up)}</main>
 <footer class="up"><canvas class="flow" data-s="12.7" data-m="hero"></canvas><div class="w"><p class="say">Come along from the start</p>
 <a class="join" href="${LINKS.Substack}">Keep me posted</a><p class="msg">Now and then I’ll send you what I’m noticing, questioning and learning along the way.</p>
 <div class="foot"><a class="mark" href="${up}">thomas lrw</a>${Object.entries(LINKS).map(([t, u]) => `<a href="${u}">${t}</a>`).join('')}</div></div></footer>
-<script src="${up}main.js"></script></body></html>
+<script src="${up}main.js?v=${V}"></script></body></html>
 `;
   };
   const L = posts[0];
   page('', 'Thomas LRW', 'Learning to notice things again.', '', up => `<section class="hero"><canvas class="flow" data-s="7.4" data-m="home"></canvas><div class="w"><h1>Learning to notice things again</h1><p>I got so caught up in who I thought I was supposed to be that I stopped noticing my own life. Now I’m finding my way back to that curious, present self.</p></div></section>
-${L ? `<section class="latest"><div class="w"><a href="${up}thoughts/${L.slug}/"><canvas data-c="${L.seed + 5}" data-r="1.25"></canvas><div><small>Latest thought</small><h2>${esc(L.title)}</h2><p class="say">${esc(L.intro)}</p><span class="more">Read it</span></div></a></div></section>` : ''}
+${L ? `<section class="latest"><div class="w"><a href="${up}posts/${L.slug}/"><canvas data-c="${L.seed + 5}" data-r="1.25"></canvas><div><small>Latest post</small><h2>${esc(L.title)}</h2><p class="say">${esc(L.intro)}</p><span class="more">Read it</span></div></a></div></section>` : ''}
 <section class="idea"><div class="w"><img src="${up}img/thomas-cafe.jpg" alt="Thomas at a café table, looking down at his breakfast"><div><p class="say">The best moments of my life have one thing in common. I was actually there for them.</p><p>I’m practising that again, and writing down what I find along the way.</p><a class="more" href="${up}about/">A bit more about me</a></div></div></section>`);
-  page('thoughts', 'Thoughts', 'Short pieces about noticing, slowing down and starting again.', 'thoughts', up => `<section class="list"><div class="w"><h1>Thoughts</h1>${posts.length ? '' : '<p class="say" style="font-size:26px;margin-top:28px">The first one’s on its way.</p>'}<ul>${posts.map(p => `<li><a href="${up}thoughts/${p.slug}/"><div><h2>${esc(p.title)}</h2><small>${niceDate(p.date)}, ${mins(p)}</small></div><p class="say">${esc(p.intro)}</p></a></li>`).join('')}</ul></div></section>`);
+  const photo = p => (p.body.match(/!\[[^\]]*\]\(([\w.-]+)\)/) || [])[1];      // a card shows the first photo in the post
+  const card = (up, href, p, sub) => `<a class="card" href="${up}${href}/">${photo(p) ? `<img src="${up}img/posts/${photo(p)}" alt="" loading="lazy">` : `<canvas data-c="${p.seed + 5}"></canvas>`}<div><h2>${esc(p.title)}</h2><p>${esc(sub)}</p></div></a>`;
+  const cards = up => [...posts.map(p => card(up, 'posts/' + p.slug, p, p.intro)), ...(about ? [card(up, 'about', about, about.intro || 'Getting caught up, losing presence, and finding my way back.')] : [])];
+  page('posts', 'Posts', 'Thoughts, art and everything in between.', 'posts', up => `<section class="stack"><div class="w"><h1>Posts</h1><div class="cards">${cards('../').join('')}${cards('../').length < 4 ? '<p class="soon say">More coming soon</p>' : ''}</div></div></section>`);
   page('about', about ? about.title : 'About', 'Who Thomas is and how this started.', 'about', up => `<article class="about"><div class="w"><h1>${esc(about ? about.title : 'Hi, I’m Thomas')}</h1>${about && about.intro ? `<p class="say lead">${esc(about.intro)}</p>` : ''}${about ? aboutHtml(about.body, up) : ''}</div></article>`);
   for (const p of posts) {
-    page('thoughts/' + p.slug, p.title, p.intro, 'thoughts', up => `<article class="post"><div class="top"><h1>${esc(p.title)}</h1><small>${niceDate(p.date)}, ${mins(p)}</small></div><div class="body">${bodyHtml(p.body, up)}</div></article>`);
-    const k = `thoughts/${p.slug}/index.html`;             // one folder deeper than the rest
+    page('posts/' + p.slug, p.title, p.intro, 'posts', up => `<article class="post"><div class="top"><h1>${esc(p.title)}</h1><small>${niceDate(p.date)}, ${mins(p)}</small></div><div class="body">${bodyHtml(p.body, up)}</div></article>`);
+    const k = `posts/${p.slug}/index.html`;             // one folder deeper than the rest
     out[k] = out[k].replaceAll('"../', '"../../');
   }
   return out;

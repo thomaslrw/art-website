@@ -27,7 +27,7 @@ async function commit(change, message, pics = {}) {
     const put = (path, content) => tree.push({ path, mode: '100644', type: 'blob', content });
     for (const [f, h] of Object.entries(pages)) put(f, h);
     for (const p of next) put(`posts/${p.slug}.md`, writePost(p));
-    for (const f of s.files) if ((/^posts\/[\w-]+\.md$/.test(f.path) && !next.some(p => `posts/${p.slug}.md` === f.path)) || (/^thoughts\/[\w-]+\/index\.html$/.test(f.path) && !pages[f.path])) tree.push({ path: f.path, mode: '100644', type: 'blob', sha: null });
+    for (const f of s.files) if ((/^posts\/[\w-]+\.md$/.test(f.path) && !next.some(p => `posts/${p.slug}.md` === f.path)) || (/^posts\/[\w-]+\/index\.html$/.test(f.path) && !pages[f.path])) tree.push({ path: f.path, mode: '100644', type: 'blob', sha: null });
     for (const [name, data] of Object.entries(pics)) tree.push({ path: 'img/posts/' + name, mode: '100644', type: 'blob', sha: (await post('/git/blobs', { content: data.split(',')[1], encoding: 'base64' })).sha });
     const t = await post('/git/trees', { base_tree: s.tree, tree });
     const c = await post('/git/commits', { message, tree: t.sha, parents: [s.head] });
@@ -70,7 +70,7 @@ $('#b-go').onclick = () => { if (!cur) return say('Open a post first.'); read();
   work('Sending', async () => { const p = { ...cur }; const used = Object.fromEntries(Object.entries(photos).filter(([n]) => p.body.includes(`(${n})`)));
     if (!p.slug) { const base = p.title.toLowerCase().normalize('NFKD').replace(/[’'\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'post'; const have = (await snapshot()).list.map(x => x.slug); let s = base, i = 2; while (have.includes(s)) s = `${base}-${i++}`; p.slug = s; }
     const { live, ...clean } = p; await commit(l => [...l.filter(x => x.slug !== p.slug), clean], `${live ? 'Update' : 'Publish'}: ${p.title}`, used);
-    store.set('draft', null); open({ ...p, live: true }); say('Done. It’ll be live in a minute or two.', p.slug === '_about' ? '../about/' : `../thoughts/${p.slug}/`); }); };
+    store.set('draft', null); open({ ...p, live: true }); say('Done. It’ll be live in a minute or two.', p.slug === '_about' ? '../about/' : `../posts/${p.slug}/`); }); };
 $('#b-del').onclick = () => { if (Date.now() - sure > 5000) { sure = Date.now(); return say('Tap delete again to take this post off your site.'); } sure = 0; const { slug, title } = cur; work('Deleting', async () => { await commit(l => l.filter(x => x.slug !== slug), `Remove: ${title}`); store.set('draft', null); cur = null; $('#b-go').textContent = 'Publish'; drawList(); say('Deleted.'); }); };
 $('#b-out').onclick = () => { store.set('key', null); location.reload(); };
 async function start() { try { posts = (await snapshot()).list; } catch (e) { $('#login-msg').textContent = e.message === 'Failed to fetch' ? 'Couldn’t reach GitHub. Check your internet and try again.' : e.message; return show('login'); }
