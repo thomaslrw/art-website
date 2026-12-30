@@ -62,7 +62,7 @@ export function buildSite(all) {
   const out = {};
   const page = (path, title, desc, cur, body) => {
     const up = path ? '../' : './';
-    const nav = [['posts', 'Posts'], ['about', 'About']]
+    const nav = [['posts', 'Posts'], ['about', 'About me']]
       .map(([k, t]) => `<a href="${up}${k}/"${k === cur ? ' aria-current="page"' : ''}>${t}</a>`).join('');
     const foot = `<div class="foot">${path ? `<a class="mark" href="${up}">thomas lrw</a>` : ''}${Object.entries(LINKS).map(([t, u]) => `<a href="${u}">${t}</a>`).join('')}<a href="mailto:${EMAIL}">${EMAIL}</a></div>`;
     out[(path ? path + '/' : '') + 'index.html'] = `<!DOCTYPE html>
