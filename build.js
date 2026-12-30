@@ -10,7 +10,7 @@ export const EMAIL = 'hello@thomaslrw.com';
 // The password screen. '' opens the site to everyone. To change it, put in the SHA-256 of thomaslrw:PASSWORD.
 // It keeps casual visitors out, nothing more: this repo and the page source can still be read.
 const LOCK = 'a117ed31c15e24d2f60f36fea4c7e8792967355d83504b74bdc5c181529dd79b';
-const V = '2026-12-30g';   // change this whenever style.css or main.js changes, so browsers fetch the new one
+const V = '2026-12-30h';   // change this whenever style.css or main.js changes, so browsers fetch the new one
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const inline = s => esc(s)
   .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2">$1</a>')
@@ -81,7 +81,7 @@ ${foot}</div></footer>` : ''}
 `;
   };
   const L = posts[0];
-  // Home is one screen: dark at the top, fading into stone, with one moving picture behind all of it (see .one in style.css).
+  // Home is one screen: dark at the top, fading into stone, with the moving glow melting away at the line (see .one in style.css).
   page('', 'Thomas LRW', 'Life is far stranger and more wonderful than we give it credit for.', '', (up, foot) => `<section class="one"><canvas class="flow" data-s="7.4" data-m="one"></canvas><div class="w">
 <figure class="quote"><blockquote>“Life is far stranger and more wonderful than I’ve given it credit for. It’s time I went and explored it.”</blockquote><figcaption>– You</figcaption></figure>
 <div class="lead"><h1>Look a little closer</h1><p>I’m Thomas. I’m diving back into my curiosity and creativity, and learning to experience everything life has to offer again.</p>
