@@ -19,6 +19,14 @@ Something needs to change.
 
 ![Thomas in a striped crochet hat, smiling with a book open](reading.jpg)
 
+Am I doing the right thing? What will others think of me? Why is this so out of my control? Am I doing this because I want to, or am I trying to fit into social norms?
+
+Instead of trying to experience what life has to offer, I started avoiding it. The common things, doomscrolling in the morning instead of getting after the day, or more cover-ups that I thought were good for me but were really mechanisms to escape. Such as booking holidays to ‘work on a business’ but never taking the time to really get it off the ground. It was all ways to avoid doing the inner personal work, and instead only looking externally.
+
+That previous version of me had disappeared because I’m avoiding myself and focusing on factors that aren’t necessarily in my control, and I know many others will be experiencing the same thing.
+
+I’ve seen a creator doing an ‘ignoring my reality for 30 days’ series. The premise of this is to ignore your current physical circumstances and live as if you have always dreamed of doing. I want to add to this by ignoring the physical and redirecting that focus to noticing my mental reality. Because us as humans, we create our reality through our senses. Colours, smells and experiences are all created through electrical impulses in our brain. So that’s where the focus needs to be redirected to.
+
 ## learning to slow down
 
 ![Thomas at a café table, looking down at his breakfast](cafe.jpg)
