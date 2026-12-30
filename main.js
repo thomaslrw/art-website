@@ -36,7 +36,7 @@ let last=0;const flow=T=>{mo[0]+=(to[0]-mo[0])*.05;mo[1]+=(to[1]-mo[1])*.05;for(
 const loop=T=>{if(T-last>30){last=T;flow(T)}if(!calm)requestAnimationFrame(loop);else setTimeout(()=>loop(performance.now()),600)};
 // home: tell the picture where the words are, so the glow goes round them and the fade falls in the gap
 const one=document.querySelector('.one');if(one){const put=()=>{const b=one.getBoundingClientRect();if(!b.height)return;const q=s=>one.querySelector(s).getBoundingClientRect();
-box=[q('.quote'),q('h1'),q('.lead>p'),q('.sign'),document.querySelector('header nav').getBoundingClientRect()].flatMap(e=>[(e.left-b.left)/b.height,1-(e.bottom-b.top)/b.height,(e.right-b.left)/b.height,1-(e.top-b.top)/b.height]);
-seam=[1-(q('.lead').bottom-b.top)/b.height,1-(q('.me').top-b.top)/b.height]};new ResizeObserver(put).observe(one);one.querySelectorAll('.quote,.lead,.me').forEach(e=>new ResizeObserver(put).observe(e));document.fonts&&document.fonts.ready.then(put)}
+box=Array(20).fill(-9);[[0,q('.quote')],[4,document.querySelector('header nav').getBoundingClientRect()]].forEach(([i,e])=>box.splice(i*4,4,...[e].flatMap(e=>[(e.left-b.left)/b.height,1-(e.bottom-b.top)/b.height,(e.right-b.left)/b.height,1-(e.top-b.top)/b.height])));
+seam=[1-(q('.quote').bottom-b.top)/b.height,1-(q('.me').top-b.top)/b.height]};new ResizeObserver(put).observe(one);one.querySelectorAll('.quote,.me').forEach(e=>new ResizeObserver(put).observe(e));document.fonts&&document.fonts.ready.then(put)}
 $$('canvas[data-c]').forEach(c=>{const wide=+c.dataset.r>1;paint(c,+c.dataset.c,0,40,wide?1000:640,800)});requestAnimationFrame(loop);
 }

@@ -10,7 +10,7 @@ export const EMAIL = 'hello@thomaslrw.com';
 // The password screen. '' opens the site to everyone. To change it, put in the SHA-256 of thomaslrw:PASSWORD.
 // It keeps casual visitors out, nothing more: this repo and the page source can still be read.
 const LOCK = 'a117ed31c15e24d2f60f36fea4c7e8792967355d83504b74bdc5c181529dd79b';
-const V = '2026-12-30h';   // change this whenever style.css or main.js changes, so browsers fetch the new one
+const V = '2026-12-30i';   // change this whenever style.css or main.js changes, so browsers fetch the new one
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const inline = s => esc(s)
   .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2">$1</a>')
@@ -74,18 +74,14 @@ ${LOCK ? '<meta name="robots" content="noindex">' : `<meta name="description" co
 <link rel="stylesheet" href="${up}style.css?v=${V}">${LOCK ? gateHead : ''}</head><body${path ? ' class="page"' : ''}>${LOCK ? gate : ''}
 <header><div class="w"><a class="mark" href="${up}">thomas lrw</a><nav aria-label="Main">${nav}</nav></div></header>
 <main>${body(up, foot)}</main>
-${path ? `<footer class="up"><canvas class="flow" data-s="12.7" data-m="hero"></canvas><div class="w"><p class="say">Come along from the start</p>
-<a class="join" href="${LINKS.Substack}">Keep me posted</a><p class="msg">Now and then I’ll send you what I’m noticing, questioning and learning along the way.</p>
-${foot}</div></footer>` : ''}
+${path ? `<footer class="up"><canvas class="flow" data-s="12.7" data-m="hero"></canvas><div class="w">${foot}</div></footer>` : ''}
 <script src="${up}main.js?v=${V}"></script></body></html>
 `;
   };
   const L = posts[0];
   // Home is one screen: dark at the top, fading into stone, with the moving glow melting away at the line (see .one in style.css).
-  page('', 'Thomas LRW', 'Life is far stranger and more wonderful than we give it credit for.', '', (up, foot) => `<section class="one"><canvas class="flow" data-s="7.4" data-m="one"></canvas><div class="w">
+  page('', 'Thomas LRW', 'Life is far stranger and more wonderful than we give it credit for.', '', (up, foot) => `<section class="one"><canvas class="flow" data-s="7.4" data-m="one"></canvas><div class="w"><h1 class="hid">Thomas LRW</h1>
 <figure class="quote"><blockquote>“Life is far stranger and more wonderful than I’ve given it credit for. It’s time I went and explored it.”</blockquote><figcaption>– You</figcaption></figure>
-<div class="lead"><h1>Look a little closer</h1><p>I’m Thomas. I’m diving back into my curiosity and creativity, and learning to experience everything life has to offer again.</p>
-<div class="sign"><a class="join" href="${LINKS.Substack}">Keep me posted</a><p>Now and then I’ll send you what I’m noticing and learning.</p></div></div>
 <div class="me"><a class="pic" href="${up}about/" tabindex="-1" aria-hidden="true"><img src="${up}img/thomas-cafe.jpg" alt=""></a><div><p class="say">The best moments of my life have one thing in common. My mind was present, enjoying every detail to its full potential.</p>
 <p class="go"><a href="${up}about/">A bit more about me</a>${L ? `<a href="${up}posts/${L.slug}/">Latest: ${esc(L.title)}</a>` : ''}</p></div></div>
 ${foot}</div></section>`);
