@@ -31,6 +31,16 @@ I’ve seen a creator doing an ‘ignoring my reality for 30 days’ series. The
 
 ![Thomas at a café table, looking down at his breakfast](cafe.jpg)
 
+This photo was taken by a lovely girl from Kazakhstan while I was in Da Nang, Vietnam. Sitting alone, no phone in hand, just enjoying the moment.
+
+That was one great positive from those ‘escape trips’: being immersed in slower environments that force you to slow down. Specifically, to mentally slow down. We all need more of this, and it’s what I really want to focus on going forward.
+
+Our modern environments are orchestrated in a way that prevents our brains from ever having a rest. Our phones, social media, the news. How often do you give your mind time to slow down?
+
+How can we morph back into our open and creative selves when more than half of us use our phones on the toilet? Let alone while eating, walking, or filling all our ‘boredom time’ with external dopamine inputs. It’s a big part of why I’ve struggled to get my mind to slow down. Remove the overstimulation and the self-comparison, and clear space for your own thoughts.
+
+! If there’s one takeaway for both of us, it’s this: allow boredom back into your life, and stop filling every moment with other people’s realities.
+
 ## more of this feeling
 
 ![Thomas mid-race in Amsterdam, grinning and high-fiving the crowd](marathon.jpg)
