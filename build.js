@@ -85,7 +85,7 @@ ${path ? `<footer class="up"><canvas class="flow" data-s="12.7" data-m="hero"></
 <div class="me"><a class="pic" href="${up}about/" tabindex="-1" aria-hidden="true"><img src="${up}img/thomas-cafe.jpg" alt=""></a><div><p class="say">The best moments of my life have one thing in common. My mind was present, enjoying every detail to its full potential.</p>
 <p class="go"><a href="${up}about/">A bit more about me</a>${L ? `<a href="${up}posts/${L.slug}/">Latest: ${esc(L.title)}</a>` : ''}</p></div></div>
 ${foot}</div></section>`);
-  const photo = p => (p.body.match(/!\[[^\]]*\]\(([\w.-]+)\)/) || [])[1];      // a card shows the first photo in the post
+  const photo = p => p.slug === '_about' && p.body.includes('(dog.jpg)') ? 'dog.jpg' : (p.body.match(/!\[[^\]]*\]\(([\w.-]+)\)/) || [])[1];      // a card shows the first photo in the post
   const card = (up, href, p, sub) => `<a class="card" href="${up}${href}/">${photo(p) ? `<img src="${up}img/posts/${photo(p)}" alt="" loading="lazy">` : `<canvas data-c="${p.seed + 5}"></canvas>`}<div><h2>${esc(p.title)}</h2><p>${esc(sub)}</p></div></a>`;
   const cards = up => [...posts.map(p => card(up, 'posts/' + p.slug, p, p.intro)), ...(about ? [card(up, 'about', about, about.intro || 'Getting caught up, losing presence, and finding my way back.')] : [])];
   page('posts', 'Posts', 'Thoughts, art and everything in between.', 'posts', up => `<section class="stack"><div class="w"><h1>Posts</h1><div class="cards">${cards('../').join('')}${cards('../').length < 4 ? '<p class="soon say">More coming soon</p>' : ''}</div></div></section>`);
